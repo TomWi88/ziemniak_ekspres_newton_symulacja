@@ -4,14 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ziemniak Ekspres – I zasada dynamiki Newtona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#3b87bf;--deep:#123b59;--cream:#fffaf0;--yellow:#ffd45e;--red:#e95b50;--green:#4cae68}
 *{box-sizing:border-box}
-body{margin:0;background:var(--blue);font-family:"Trebuchet MS",Arial,sans-serif;color:var(--deep)}
+body{margin:0;background:var(--blue);font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--deep);-webkit-font-smoothing:antialiased;letter-spacing:-0.005em}
 .generated-art-ref{display:none}
 .wrap{max-width:1180px;margin:auto;padding:22px 18px 34px}
 header{text-align:center;color:#fff;margin:0 0 18px}
-h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 5px;text-shadow:0 3px 0 #205d87}
+h1{font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:700;letter-spacing:.01em;font-size:clamp(2.05rem,4.2vw,3.1rem);margin:0 0 6px;text-shadow:0 3px 0 #205d87}
 header p{font-size:1.05rem;margin:0}
 .layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);gap:17px;align-items:start}
 .panel{background:var(--cream);border-radius:20px;padding:18px;box-shadow:0 9px 24px #123b5930}
@@ -37,25 +40,25 @@ header p{font-size:1.05rem;margin:0}
 .scene-caption{position:absolute;bottom:3%;left:12px;color:#245a78;font-weight:bold;font-size:.9rem}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 2px}
 .metric{background:#e7f4fb;border-radius:12px;padding:9px;text-align:center;font-size:.86rem}
-.metric b{display:block;color:#075b91;font-size:1.2rem;margin-top:3px}
+.metric b{display:block;font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:600;color:#075b91;font-size:1.28rem;margin-top:3px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .control{background:#f0f7fb;border-radius:13px;padding:12px}
 .control-head{display:flex;justify-content:space-between;gap:8px;font-weight:bold;font-size:.95rem}
 output{color:#08669e;white-space:nowrap}
 input[type=range]{width:100%;accent-color:#0878b9;margin:11px 0 3px;cursor:pointer}
-.hint{font-size:.82rem;color:#547084;line-height:1.4;margin:3px 0 0}
+.hint{font-size:.84rem;color:#4a667a;line-height:1.48;margin:4px 0 0}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-button{border:0;border-radius:12px;padding:12px 17px;font-size:1rem;font-weight:bold;cursor:pointer;background:#1685bd;color:#fff;box-shadow:0 3px 0 #0c5d89;transition:transform .1s,filter .15s}
+button{border:0;border-radius:12px;padding:12px 17px;font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:.98rem;font-weight:700;cursor:pointer;background:#1685bd;color:#fff;box-shadow:0 3px 0 #0c5d89;transition:transform .1s,filter .15s}
 button:hover{filter:brightness(1.06);transform:translateY(-1px)}
 button:active{transform:translateY(1px)}
 button.secondary{background:#e3eef5;color:#244a61;box-shadow:0 3px 0 #b5cbd8}
 button.gold{background:#f5b82e;color:#503b10;box-shadow:0 3px 0 #c88b18}
-h2{font-size:1.25rem;margin:0 0 10px}
-.explain{line-height:1.58;font-size:.98rem}
+h2{font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:1.32rem;margin:0 0 10px;letter-spacing:.005em}
+.explain{line-height:1.65;font-size:.97rem}
 .big-quote{background:#fff0c7;border-left:5px solid #f2b72e;border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:bold}
-.formula{text-align:center;background:#e7f4fb;padding:12px;border-radius:12px;font-size:1.18rem;font-weight:900;margin:12px 0}
+.formula{text-align:center;background:#e7f4fb;padding:13px;border-radius:12px;font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:1.22rem;font-weight:600;margin:12px 0}
 .tip{background:#e9f6e9;border-left:5px solid #5bab69;padding:11px 13px;border-radius:10px;line-height:1.5;margin-top:12px}
-.readout{background:#eaf4fa;border-radius:12px;padding:10px 12px;margin-top:10px;min-height:54px;line-height:1.45;font-size:.92rem}
+.readout{background:#eaf4fa;border-radius:12px;padding:11px 14px;margin-top:10px;min-height:54px;line-height:1.52;font-size:.94rem;font-weight:500}
 .small{font-size:.85rem;color:#60798a;line-height:1.45}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.scene{height:390px}}
 @media(max-width:520px){.wrap{padding:14px 10px}.panel{padding:13px}.scene{height:330px}.cart-wrap{width:235px;height:180px}.speech{max-width:145px;font-size:.8rem}.controls{grid-template-columns:1fr}.metrics{gap:5px}.metric{font-size:.75rem;padding:7px 3px}.metric b{font-size:1rem}}
@@ -91,17 +94,21 @@ h2{font-size:1.25rem;margin:0 0 10px}
   <path d="M48 91 L30 58" stroke="#e84e45" stroke-width="14" stroke-linecap="round"/>
   <path d="M111 83 Q103 27 151 19 Q202 10 220 54 Q231 91 206 110 Q172 130 133 109 Q112 101 111 83Z" fill="#c98a43" stroke="#8a572c" stroke-width="5"/>
   <path d="M126 41 Q150 22 184 35" fill="none" stroke="#e8b66d" stroke-width="7" stroke-linecap="round"/>
-  <ellipse cx="145" cy="67" rx="8" ry="11" fill="#fff"/><ellipse cx="184" cy="67" rx="8" ry="11" fill="#fff"/>
-  <circle cx="147" cy="69" r="4" fill="#172f40"/><circle cx="186" cy="69" r="4" fill="#172f40"/>
-  <path d="M150 88 Q166 105 185 86" fill="none" stroke="#542d21" stroke-width="6" stroke-linecap="round"/>
-  <path d="M121 55 Q143 42 160 55 M170 55 Q190 42 204 55" stroke="#202e3a" stroke-width="10" stroke-linecap="round"/>
-  <path d="M123 51 L161 51 M168 51 L204 51" stroke="#172c3c" stroke-width="5"/>
+  <ellipse id="eyeL" cx="145" cy="67" rx="8" ry="11" fill="#fff"/><ellipse id="eyeR" cx="184" cy="67" rx="8" ry="11" fill="#fff"/>
+  <circle id="pupilL" cx="147" cy="69" r="4" fill="#172f40"/><circle id="pupilR" cx="186" cy="69" r="4" fill="#172f40"/>
+  <ellipse id="cheekL" cx="132" cy="81" rx="7" ry="4" fill="#e86f5c" opacity="0"/>
+  <ellipse id="cheekR" cx="197" cy="81" rx="7" ry="4" fill="#e86f5c" opacity="0"/>
+  <path id="mouth" d="M150 88 Q166 105 185 86" fill="none" stroke="#542d21" stroke-width="6" stroke-linecap="round"/>
+  <path id="browL" d="M121 55 Q143 42 160 55" fill="none" stroke="#202e3a" stroke-width="10" stroke-linecap="round"/>
+  <path id="browR" d="M170 55 Q190 42 204 55" fill="none" stroke="#202e3a" stroke-width="10" stroke-linecap="round"/>
+  <path id="goggleRim" d="M123 51 L161 51 M168 51 L204 51" stroke="#172c3c" stroke-width="5"/>
+  <path id="sweatDrop" d="M211 42 Q217 52 211 57 Q205 52 211 42Z" fill="#7cd4ff" stroke="#1f6d96" stroke-width="2" opacity="0"/>
   <path d="M199 108 Q231 91 237 60" fill="none" stroke="#c98a43" stroke-width="12" stroke-linecap="round"/>
   <circle cx="239" cy="55" r="10" fill="#c98a43" stroke="#8a572c" stroke-width="3"/>
   <path d="M129 111 Q165 124 205 109" stroke="#e94c4c" stroke-width="12" fill="none"/>
   <path d="M129 117 L205 117" stroke="#fff" stroke-width="3" opacity=".7"/>
   <rect x="115" y="130" width="133" height="31" rx="6" fill="#d9473f" stroke="#8c2928" stroke-width="3"/>
-  <text x="181" y="151" text-anchor="middle" font-size="16" font-weight="900" fill="white">ZIEMNIAK EXPRESS</text>
+  <text x="181" y="151" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-size="15.5" font-weight="900" letter-spacing="0.4" fill="white">ZIEMNIAK EXPRESS</text>
   <path d="M230 132 L222 146 L233 146 L225 158 L245 140 L234 140 L241 132Z" fill="#ffdf4c"/>
 </svg>
 </div>
@@ -117,7 +124,7 @@ h2{font-size:1.25rem;margin:0 0 10px}
 <div class="control"><div class="control-head"><label for="mass">⚖️ Masa wózka z pyrą</label><output id="massOut">10 kg</output></div><input id="mass" type="range" min="1" max="30" value="10"><p class="hint">Im większa masa, tym trudniej zmienić ruch. Wielka pyra? Wielka bezwładność!</p></div>
 <div class="control"><div class="control-head"><label for="push">💪 Siła popychająca</label><output id="pushOut">0 N</output></div><input id="push" type="range" min="-50" max="50" step="1" value="0"><p class="hint">Dodatnia siła pcha w prawo, ujemna w lewo. Puść suwak na zero, gdy wózek już jedzie.</p></div>
 <div class="control"><div class="control-head"><label for="friction">🧊 Siła oporu</label><output id="frictionOut">0 N</output></div><input id="friction" type="range" min="0" max="20" value="0"><p class="hint">Opór hamuje ruch. Zero oznacza idealnie gładki lód.</p></div>
-<div class="control"><strong>🎯 Misja eksperymentatora</strong><p class="hint">Popchnij wózek, a potem ustaw siłę popychającą na 0 N. Czy Pan Pyra zatrzyma się sam? Zmień opór i sprawdź ponownie.</p></div>
+<div class="control"><strong>🎯 Misja eksperymentatora</strong><p class="hint">Popchnij wózek, a potem ustaw siłę popychającą na 0 N. Czy Pan Ziemniak zatrzyma się sam? Zmień opór i sprawdź ponownie.</p></div>
 </div>
 <div class="actions">
 <button id="startBtn" type="button">▶ Start / pchnij!</button>
@@ -125,13 +132,13 @@ h2{font-size:1.25rem;margin:0 0 10px}
 <button class="gold" id="resetBtn" type="button">↻ Ustaw od nowa</button>
 <button class="secondary" id="zeroBtn" type="button">🧊 Idealny lód</button>
 </div>
-<div class="readout" id="message" aria-live="polite">Pan Pyra stoi. Jest gotowy do drogi, ale czeka na popychacza. Ustaw siłę i kliknij Start!</div>
+<div class="readout" id="message" aria-live="polite">Pan Ziemniak stoi. Jest gotowy do drogi, ale czeka na popychacza. Ustaw siłę i kliknij Start!</div>
 </main>
 
 <aside class="panel">
 <h2>🤔 Co tu się wyprawia?</h2>
 <div class="explain">
-Wyobraź sobie, że Pan Pyra siedzi w wózku sklepowym. Gdy wózek stoi, sam z siebie nie ruszy. Potrzebuje popychacza. Ale kiedy już się rozpędzi…
+Wyobraź sobie, że Pan Ziemniak siedzi w wózku sklepowym. Gdy wózek stoi, sam z siebie nie ruszy. Potrzebuje popychacza. Ale kiedy już się rozpędzi…
 <div class="big-quote">…i nagle przestaniesz go popychać, to wcale nie znaczy, że wózek ma ochotę się zatrzymać! 🥔</div>
 Jeśli siły działające na wózek się równoważą (siła wypadkowa wynosi zero), wózek:
 <ul>
@@ -141,14 +148,14 @@ Jeśli siły działające na wózek się równoważą (siła wypadkowa wynosi ze
 Nie potrzebuje ciągłego popychania, żeby jechać. Potrzebuje siły, żeby <b>zmienić</b> swój ruch: rozpędzić się, zwolnić albo skręcić.
 </div>
 <div class="formula">F<sub>wyp</sub> = 0 &nbsp; → &nbsp; prędkość się nie zmienia</div>
-<div class="tip"><b>📣 Pan Pyra tłumaczy:</b><br>„Jak już jadę, to jadę! Nie wciskaj mi kitu, że musisz mnie cały czas pchać. Zatrzyma mnie dopiero opór albo ktoś, kto porządnie zahamuje!”</div>
+<div class="tip"><b>📣 Pan Ziemniak tłumaczy:</b><br>„Jak już jadę, to jadę! Nie wciskaj mi kitu, że musisz mnie cały czas pchać. Zatrzyma mnie dopiero opór albo ktoś, kto porządnie zahamuje!”</div>
 <h2 style="margin-top:17px">🧪 Jak używać suwaków?</h2>
 <div class="explain">
 <b>Masa</b> – określa bezwładność wózka, czyli jego niechęć do zmiany ruchu. Przy tej samej sile cięższy wózek trudniej rozpędzić.<br><br>
 <b>Siła popychająca</b> – nadaje wózkowi przyspieszenie. Gdy ustawisz ją na zero, przestajesz pchać.<br><br>
 <b>Siła oporu</b> – udaje tarcie lodu, powietrze i wszystkie inne przeszkadzajki. Działa przeciwnie do ruchu i zmniejsza prędkość.
 </div>
-<div class="tip"><b>⭐ Najważniejszy eksperyment</b><br>1. Ustaw opór na 0 N.<br>2. Kliknij „Start / pchnij!”.<br>3. Gdy wózek jedzie, ustaw popychanie na 0 N.<br>4. Obserwuj: Pan Pyra jedzie dalej ze stałą prędkością!</div>
+<div class="tip"><b>⭐ Najważniejszy eksperyment</b><br>1. Ustaw opór na 0 N.<br>2. Kliknij „Start / pchnij!”.<br>3. Gdy wózek jedzie, ustaw popychanie na 0 N.<br>4. Obserwuj: Pan Ziemniak jedzie dalej ze stałą prędkością!</div>
 <p class="small">To uproszczony model ruchu po prostej. W prawdziwym świecie zawsze pojawiają się opory, np. tarcie i opór powietrza.</p>
 </aside>
 </div>
@@ -191,7 +198,81 @@ function labels(){
    :`🧊 Tor z oporem (${r} N) – ślizgawka nieidealna`;
  $('sceneCaption').textContent=r===0
    ?'Tor testowy: 100% lodu, 0% rozsądku'
-   :`Tor testowy: opór ${r} N próbuje wyhamować Pana Pyrę`;
+   :`Tor testowy: opór ${r} N próbuje wyhamować Pana Ziemniaka`;
+}
+
+
+function updateFace(a,v){
+ const absA=Math.abs(a);
+ const dir=a>0.02?1:(a<-0.02?-1:(v>=0?1:-1));
+ // Stopień intensywności przyspieszenia (0 = brak, 1 = ekstremalne ~15+ m/s²)
+ const t=Math.min(1,absA/12);
+
+ const eyeL=$('eyeL'),eyeR=$('eyeR');
+ const pupilL=$('pupilL'),pupilR=$('pupilR');
+ const browL=$('browL'),browR=$('browR');
+ const mouth=$('mouth'),cheekL=$('cheekL'),cheekR=$('cheekR'),sweat=$('sweatDrop');
+
+ // Oczy rozszerzają się wraz ze wzrostem |a|
+ const rx=(8+t*3.2).toFixed(1);
+ const ry=(11+t*4.2).toFixed(1);
+ eyeL.setAttribute('rx',rx);eyeL.setAttribute('ry',ry);
+ eyeR.setAttribute('rx',rx);eyeR.setAttribute('ry',ry);
+
+ // Źrenice lekko się kurczą z emocji i patrzą w stronę kierunku przyspieszenia/ruchu
+ const pr=Math.max(2.5,4.2-t*1.5).toFixed(1);
+ const pxOffset=dir*(1.2+t*2.4);
+ pupilL.setAttribute('r',pr);pupilR.setAttribute('r',pr);
+ pupilL.setAttribute('cx',(145+pxOffset).toFixed(1));
+ pupilR.setAttribute('cx',(184+pxOffset).toFixed(1));
+
+ if(absA<0.05){
+   // Spokojny / zadowolony wyraz twarzy (brak przyspieszenia)
+   browL.setAttribute('d','M121 55 Q143 43 160 55');
+   browR.setAttribute('d','M170 55 Q190 43 204 55');
+   mouth.setAttribute('d','M150 88 Q166 104 185 86');
+   mouth.setAttribute('fill','none');
+   cheekL.setAttribute('opacity','0');
+   cheekR.setAttribute('opacity','0');
+   sweat.setAttribute('opacity','0');
+ }else if(a*v>=0 && Math.abs(v)>=0.01 || (Math.abs(v)<0.01 && absA>=0.05)){
+   // Rozpędzanie: im większe przyspieszenie, tym bardziej uniesione brwi i szerszy okrzyk ekscytacji / G-force!
+   const lift=t*9;
+   browL.setAttribute('d',`M121 ${(54-lift).toFixed(1)} Q143 ${(38-lift).toFixed(1)} 160 ${(53-lift*0.7).toFixed(1)}`);
+   browR.setAttribute('d',`M170 ${(53-lift*0.7).toFixed(1)} Q190 ${(38-lift).toFixed(1)} 204 ${(54-lift).toFixed(1)}`);
+   if(t<0.35){
+     // Lekkie przyspieszenie: szeroki uśmiech
+     mouth.setAttribute('d','M147 87 Q166 111 188 85');
+     mouth.setAttribute('fill','none');
+   }else if(t<0.72){
+     // Średnie przyspieszenie: otwarta uśmiechnięta buzia "Łooo!"
+     mouth.setAttribute('d','M148 86 Q167 116 187 86 Q167 95 148 86 Z');
+     mouth.setAttribute('fill','#7a231d');
+   }else{
+     // Duże przyspieszenie: wielkie "O!" z przeciążenia G
+     mouth.setAttribute('d','M155 83 Q167 77 179 83 Q184 98 179 109 Q167 114 155 109 Q150 98 155 83 Z');
+     mouth.setAttribute('fill','#7a231d');
+   }
+   cheekL.setAttribute('opacity',(t*0.65).toFixed(2));
+   cheekR.setAttribute('opacity',(t*0.65).toFixed(2));
+   sweat.setAttribute('opacity',t>0.65?((t-0.65)/0.35).toFixed(2):'0');
+ }else{
+   // Hamowanie (przyspieszenie przeciwne do prędkości): zmarszczone brwi i zaciśnięta/falująca mina hamowania
+   const frown=t*7;
+   browL.setAttribute('d',`M122 ${(49-frown*0.3).toFixed(1)} Q143 ${(48+frown*0.4).toFixed(1)} 160 ${(57+frown*0.5).toFixed(1)}`);
+   browR.setAttribute('d',`M170 ${(57+frown*0.5).toFixed(1)} Q190 ${(48+frown*0.4).toFixed(1)} 203 ${(49-frown*0.3).toFixed(1)}`);
+   if(t<0.45){
+     mouth.setAttribute('d','M149 95 Q167 84 185 95');
+     mouth.setAttribute('fill','none');
+   }else{
+     // Falująca mina "o rany, hamujemy!"
+     mouth.setAttribute('d','M148 94 Q157 85 167 94 Q177 103 186 92');
+     mouth.setAttribute('fill','none');
+   }
+   cheekL.setAttribute('opacity',(t*0.45).toFixed(2));
+   cheekR.setAttribute('opacity',(t*0.45).toFixed(2));
+   sweat.setAttribute('opacity',t>0.3?Math.min(1,(t-0.3)/0.5).toFixed(2):'0');
+ }
 }
 
 function update(){
@@ -199,6 +280,7 @@ function update(){
  $('vRead').textContent=fmt(state.v,1)+' m/s';
  $('fRead').textContent=fmt(q.net,1)+' N';
  $('aRead').textContent=fmt(q.a,2)+' m/s²';
+ updateFace(q.a,state.v);
  $('cart').classList.toggle('moving',Math.abs(state.v)>.15);
  $('forceArrow').textContent=Math.abs(q.net)>.05
    ?(q.net>0?`➡️ SIŁA WYPADKOWA: +${fmt(q.net,1)} N`:`⬅️ SIŁA WYPADKOWA: ${fmt(q.net,1)} N`)
@@ -210,8 +292,8 @@ function update(){
      ?'„Stoję sobie. I co mi zrobisz?”'
      :'„Pędzę dalej! Zero siły wypadkowej, zero zmian!”';
    $('message').textContent=Math.abs(state.v)<.01
-     ?'Siła wypadkowa = 0,0 N. Wózek stoi i nadal będzie stał. Pan Pyra czeka na akcję.'
-     :'Siła wypadkowa = 0,0 N. Wózek jedzie ze stałą prędkością. Pan Pyra nie zamierza hamować!';
+     ?'Siła wypadkowa = 0,0 N. Wózek stoi i nadal będzie stał. Pan Ziemniak czeka na akcję.'
+     :'Siła wypadkowa = 0,0 N. Wózek jedzie ze stałą prędkością. Pan Ziemniak nie zamierza hamować!';
  }else{
    $('speech').textContent=q.net*state.v>=0?'„Łooo! Coraz szybciej!”':'„Ej, ej! Ktoś mnie hamuje!”';
    $('message').textContent=`Siła wypadkowa: ${fmt(q.net,1)} N. Wózek zmienia prędkość; przyspieszenie wynosi ${fmt(q.a,2)} m/s².`;
